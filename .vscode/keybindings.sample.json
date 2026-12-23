@@ -1,6 +1,6 @@
 [
   {
-    "key": "ctrl+alt+b",
+    "key": "ctrl+alt+l",
     "command": "latex-workshop.build"
   },
   {
@@ -20,5 +20,10 @@
     "key": "ctrl+alt+shift+v",
     "command": "workbench.action.tasks.runTask",
     "args": "Figure: Open SVG/PDF preview"
+  },
+  {
+    "key": "ctrl+alt+d",
+    "command": "workbench.action.tasks.runTask",
+    "args": "FDE: Diagnose current figure"
   }
 ]

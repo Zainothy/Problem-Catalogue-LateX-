@@ -30,6 +30,42 @@
   "[python]": {
     "editor.formatOnSave": true
   },
+  "latex-workshop.latex.recipe.default": "first",
+  "latex-workshop.latex.tools": [
+    {
+      "name": "latexmk",
+      "command": "latexmk",
+      "args": [
+        "-pdf",
+        "-interaction=nonstopmode",
+        "-synctex=1",
+        "-file-line-error",
+        "%DOC%"
+      ]
+    },
+    {
+      "name": "fde-pdf-svg",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "$figureDir = '%DIR%'; $cursor = $figureDir; while ($cursor) { $candidate = Join-Path $cursor 'Figures/common/build-figure.ps1'; if (Test-Path -LiteralPath $candidate) { & $candidate -FigureDir $figureDir; if ($LASTEXITCODE) { exit $LASTEXITCODE } else { exit 0 } }; $parent = Split-Path -Parent $cursor; if ($parent -eq $cursor) { break }; $cursor = $parent }; throw \"Could not find Figures/common/build-figure.ps1 above $figureDir\""
+      ],
+      "cwd": "%DIR%"
+    }
+  ],
+  "latex-workshop.latex.recipes": [
+    {
+      "name": "latexmk",
+      "tools": ["latexmk"]
+    },
+    {
+      "name": "FDE: current figure PDF+SVG",
+      "tools": ["fde-pdf-svg"]
+    }
+  ],
   "latex-workshop.view.pdf.viewer": "tab",
   "latex-workshop.view.pdf.internal.synctex.keybinding": "double-click",
   "latex-workshop.synctex.afterBuild.enabled": true,

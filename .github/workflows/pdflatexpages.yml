@@ -17,11 +17,16 @@ jobs:
       - name: Check if compile needed
         id: skipcheck
         run: |
-          # Check if document.tex changed in the last commit
-          if git diff --quiet HEAD^ HEAD -- document.tex 2>/dev/null; then
-            TEX_CHANGED=false
+          # Recompile the main PDF only when TeX inputs or PDF-backed assets change.
+          if git diff --quiet HEAD^ HEAD -- \
+            document.tex \
+            references.bib \
+            references_zotero.bib \
+            'Images/**' \
+            'Figures/**/*.pdf' 2>/dev/null; then
+            COMPILE_INPUT_CHANGED=false
           else
-            TEX_CHANGED=true
+            COMPILE_INPUT_CHANGED=true
           fi
           
           # Check if PDF exists in repository
@@ -32,13 +37,13 @@ jobs:
           fi
           
           # Skip if tex unchanged AND pdf exists
-          if [ "$TEX_CHANGED" = false ] && [ "$PDF_EXISTS" = true ]; then
+          if [ "$COMPILE_INPUT_CHANGED" = false ] && [ "$PDF_EXISTS" = true ]; then
             echo "skip_build=true" >> $GITHUB_OUTPUT
-            echo "Skipping compilation: no changes to document.tex and PDF exists"
+            echo "Skipping compilation: no TeX/PDF-backed inputs changed and PDF exists"
           else
             echo "skip_build=false" >> $GITHUB_OUTPUT
-            if [ "$TEX_CHANGED" = true ]; then
-              echo "Compiling: document.tex has changed"
+            if [ "$COMPILE_INPUT_CHANGED" = true ]; then
+              echo "Compiling: document inputs or PDF-backed assets changed"
             else
               echo "Compiling: PDF does not exist"
             fi
@@ -90,6 +95,17 @@ jobs:
           if [ -d Images ]; then
             cp -r Images public/
           fi
+          # Publish final figure artifacts without exposing build caches or source.
+          if [ -d Figures ]; then
+            mkdir -p public/Figures
+            rsync -av --prune-empty-dirs \
+              --include='*/' \
+              --include='figure.svg' \
+              --include='figure.pdf' \
+              --include='figure.png' \
+              --exclude='*' \
+              Figures/ public/Figures/
+          fi
           # Copy .htaccess for PDF inline display
           if [ -f .htaccess ]; then
             cp .htaccess public/.htaccess
@@ -108,7 +124,6 @@ jobs:
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    if: always()
 
     permissions:
       pages: write

@@ -18,7 +18,7 @@
         "kind": "build",
         "isDefault": true
       },
-      "problemMatcher": "$latex"
+      "problemMatcher": []
     },
     {
       "label": "Figure: Clean current figure",
@@ -33,6 +33,19 @@
         "-FigureDir",
         "${fileDirname}",
         "-Clean"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FDE: Build all figures",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Figures/common/build-all-figures.ps1"
       ],
       "problemMatcher": []
     },
@@ -61,6 +74,34 @@
         "Bypass",
         "-File",
         "${workspaceFolder}/Figures/common/new-figure.ps1"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FDE: Diagnose current figure",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Figures/common/diagnose-fde.ps1",
+        "-FigureDir",
+        "${fileDirname}"
+      ],
+      "problemMatcher": []
+    },
+    {
+      "label": "FDE: Diagnose workspace",
+      "type": "shell",
+      "command": "powershell",
+      "args": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-File",
+        "${workspaceFolder}/Figures/common/diagnose-fde.ps1"
       ],
       "problemMatcher": []
     },

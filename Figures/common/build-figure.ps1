@@ -28,6 +28,19 @@ function Repair-PathForBuildTools {
   $env:PATH = ($cleanParts | Select-Object -Unique) -join $separator
 }
 
+function Repair-LocaleForBuildTools {
+  if ([System.Environment]::OSVersion.Platform -ne [System.PlatformID]::Win32NT) {
+    return
+  }
+
+  foreach ($name in @("LC_ALL", "LC_CTYPE", "LANG")) {
+    $value = [Environment]::GetEnvironmentVariable($name, "Process")
+    if ($value -eq "C.UTF-8") {
+      [Environment]::SetEnvironmentVariable($name, $null, "Process")
+    }
+  }
+}
+
 function Get-FigureDirectory {
   param([string]$StartPath)
 
@@ -187,6 +200,7 @@ function Get-WatchStamp {
 
 $resolvedFigureDir = Get-FigureDirectory -StartPath $FigureDir
 Repair-PathForBuildTools
+Repair-LocaleForBuildTools
 
 if ($Clean) {
   Clear-FigureBuild -Dir $resolvedFigureDir

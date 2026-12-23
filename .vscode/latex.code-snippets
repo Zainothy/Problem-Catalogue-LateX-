@@ -1,0 +1,105 @@
+{
+  "FDE standalone TikZ figure": {
+    "scope": "latex",
+    "prefix": "fdefig",
+    "body": [
+      "\\documentclass[tikz,border=2mm]{standalone}",
+      "\\input{../../common/fde.sty}",
+      "",
+      "\\begin{document}",
+      "\\begin{tikzpicture}",
+      "  $0",
+      "\\end{tikzpicture}",
+      "\\end{document}"
+    ],
+    "description": "Standalone FDE TikZ figure skeleton."
+  },
+  "FDE axes": {
+    "scope": "latex",
+    "prefix": "fdeaxes",
+    "body": [
+      "\\draw[fdeAxis] (${1:-3},0) -- (${2:3},0) node[right] {$${3:x}$};",
+      "\\draw[fdeAxis] (0,${4:-2}) -- (0,${5:2}) node[above] {$${6:y}$};"
+    ],
+    "description": "Draw simple x and y axes using FDE styles."
+  },
+  "FDE vector": {
+    "scope": "latex",
+    "prefix": "fdevec",
+    "body": [
+      "\\draw[fdeVector] (${1:0,0}) -- (${2:2,1}) node[midway, ${3:above}] {$${4:\\vec v}$};"
+    ],
+    "description": "Draw a labelled vector."
+  },
+  "FDE force": {
+    "scope": "latex",
+    "prefix": "fdeforce",
+    "body": [
+      "\\draw[fdeForce] (${1:0,0}) -- (${2:0,-1.5}) node[midway, ${3:right}] {$${4:mg}$};"
+    ],
+    "description": "Draw a labelled force arrow."
+  },
+  "FDE point": {
+    "scope": "latex",
+    "prefix": "fdepoint",
+    "body": [
+      "\\fdePoint{${1:A}}{(${2:0,0})}{${3:above}}"
+    ],
+    "description": "Place a labelled point using the shared FDE macro."
+  },
+  "FDE node": {
+    "scope": "latex",
+    "prefix": "fdenode",
+    "body": [
+      "\\node[fdeNode] (${1:A}) at (${2:0,0}) {$${3:A}$};"
+    ],
+    "description": "Place a styled FDE node."
+  },
+  "FDE brace": {
+    "scope": "latex",
+    "prefix": "fdebrace",
+    "body": [
+      "\\draw[fdeBrace] (${1:0,0}) -- (${2:2,0}) node[midway, ${3:below}=6pt] {$${4:L}$};"
+    ],
+    "description": "Draw a labelled brace."
+  },
+  "FDE angle": {
+    "scope": "latex",
+    "prefix": "fdeangle",
+    "body": [
+      "\\pic[draw=fdeBlue, \"$${1:\\theta}$\", angle eccentricity=1.35, angle radius=${2:8mm}] {angle=${3:A}--${4:O}--${5:B}};"
+    ],
+    "description": "Draw a labelled TikZ angle."
+  },
+  "FDE PGFPlots axis": {
+    "scope": "latex",
+    "prefix": "fdeplot",
+    "body": [
+      "\\begin{axis}[fdePlot, xlabel={$${1:x}$}, ylabel={$${2:y}$}]",
+      "  \\addplot[fdeBlue, thick, domain=${3:-3}:${4:3}, samples=${5:120}] {${6:x^2}};",
+      "\\end{axis}"
+    ],
+    "description": "Create a PGFPlots axis using the shared FDE style."
+  },
+  "FDE CSV plot": {
+    "scope": "latex",
+    "prefix": "fdecsv",
+    "body": [
+      "\\begin{axis}[fdePlot, xlabel={$${1:x}$}, ylabel={$${2:y}$}]",
+      "  \\addplot[fdeBlue, thick] table[x=${3:x}, y=${4:y}, col sep=comma] {${5:data.csv}};",
+      "\\end{axis}"
+    ],
+    "description": "Plot CSV data with PGFPlots."
+  },
+  "FDE commutative diagram": {
+    "scope": "latex",
+    "prefix": "fdetikzcd",
+    "body": [
+      "\\begin{tikzcd}",
+      "  ${1:A} \\arrow[r, \"${2:f}\"] \\arrow[d, \"${3:g}\"'] & ${4:B} \\arrow[d, \"${5:h}\"] \\\\",
+      "  ${6:C} \\arrow[r, \"${7:k}\"'] & ${8:D}",
+      "\\end{tikzcd}"
+    ],
+    "description": "Create a small tikz-cd commutative square."
+  }
+}

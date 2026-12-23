@@ -17,7 +17,8 @@ Working model:
 
 - Use LaTeX Workshop as normal for editing, PDF preview, SyncTeX, clean, linting,
   and format-on-save.
-- Use the FDE task only when you need the complete publication/output pipeline:
+- Use the LaTeX Workshop recipe `FDE: current figure PDF+SVG`, or the matching
+  VSCode task, only when you need the complete publication/output pipeline:
   Python data, PDF copied beside the source, SVG exported for Obsidian.
 - Templates are plain source directories. They do not carry per-template scripts.
 
